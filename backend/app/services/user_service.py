@@ -3,7 +3,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.note import TastingNote
 from app.models.user import User, UserFollow
-from app.types.enums import UserRole
+from app.services import notification_service
+from app.types.enums import NotificationType, UserRole
 from app.types.schemas.user_schema import UserCreate, UserProfile, UserPublic, UserStats, UserUpdate
 from app.utils.security import hash_password, verify_password
 
@@ -81,6 +82,12 @@ async def follow_user(session: AsyncSession, follower_id: int, following_id: int
     if existing is None:
         session.add(UserFollow(follower_id=follower_id, following_id=following_id))
         await session.commit()
+        await notification_service.create_notification(
+            session,
+            user_id=following_id,
+            type=NotificationType.follow,
+            actor_id=follower_id,
+        )
     return True
 
 

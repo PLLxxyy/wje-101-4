@@ -9,7 +9,7 @@ from app.database import AsyncSessionLocal, Base, engine
 from app.middlewares.auth import auth_middleware
 from app.middlewares.error_handler import register_exception_handlers
 from app.middlewares.logger import logger_middleware
-from app.routes import auth, bean, comment, note, recipe, user
+from app.routes import auth, bean, comment, notification, note, recipe, user
 from app.utils.seed_data import seed_database
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -44,6 +44,7 @@ app.include_router(note.router)
 app.include_router(bean.router)
 app.include_router(recipe.router)
 app.include_router(comment.router)
+app.include_router(notification.router)
 
 
 @app.get("/api/health")

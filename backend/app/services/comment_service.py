@@ -5,7 +5,8 @@ from sqlalchemy.orm import selectinload
 from app.models.comment import Comment
 from app.models.note import TastingNote
 from app.models.user import User
-from app.types.enums import UserRole
+from app.services import notification_service
+from app.types.enums import NotificationType, UserRole
 from app.types.schemas.comment_schema import CommentCreate, CommentOut, CommentUpdate
 
 
@@ -22,6 +23,14 @@ async def create_comment(session: AsyncSession, note_id: int, payload: CommentCr
     comment = Comment(note_id=note_id, user_id=user_id, content=payload.content)
     session.add(comment)
     await session.commit()
+    await notification_service.create_notification(
+        session,
+        user_id=note.user_id,
+        type=NotificationType.comment,
+        actor_id=user_id,
+        note_id=note_id,
+        content=payload.content,
+    )
     statement = select(Comment).options(selectinload(Comment.user)).where(Comment.id == comment.id)
     result = await session.execute(statement)
     return CommentOut.model_validate(result.scalar_one())

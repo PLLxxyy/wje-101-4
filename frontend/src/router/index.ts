@@ -16,7 +16,13 @@ const routes: RouteRecordRaw[] = [
   { path: "/note/:id", name: "note-detail", component: () => import("@/pages/NoteDetail.vue") },
   { path: "/beans", name: "beans", component: () => import("@/pages/BeanLibrary.vue") },
   { path: "/profile/:id", name: "profile", component: () => import("@/pages/Profile.vue") },
-  { path: "/recipes", name: "recipes", component: () => import("@/pages/RecipeSquare.vue") }
+  { path: "/recipes", name: "recipes", component: () => import("@/pages/RecipeSquare.vue") },
+  {
+    path: "/notifications",
+    name: "notifications",
+    component: () => import("@/pages/Notifications.vue"),
+    meta: { requiresAuth: true }
+  }
 ];
 
 const router = createRouter({

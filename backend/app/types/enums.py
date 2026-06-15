@@ -18,3 +18,9 @@ class ProcessMethod(StrEnum):
     honey = "honey"
     anaerobic = "anaerobic"
 
+
+class NotificationType(StrEnum):
+    like = "like"
+    comment = "comment"
+    follow = "follow"
+

@@ -6,7 +6,8 @@ from app.models.comment import Comment
 from app.models.note import Like, TastingNote
 from app.models.recipe import BrewRecipe
 from app.models.user import User
-from app.types.enums import UserRole
+from app.services import notification_service
+from app.types.enums import NotificationType, UserRole
 from app.types.schemas.note_schema import NoteCreate, NoteOut, NoteUpdate, PaginatedNotes
 
 
@@ -84,6 +85,13 @@ async def like_note(session: AsyncSession, note_id: int, user_id: int) -> bool:
     if existing.scalar_one_or_none() is None:
         session.add(Like(note_id=note_id, user_id=user_id))
         await session.commit()
+        await notification_service.create_notification(
+            session,
+            user_id=note.user_id,
+            type=NotificationType.like,
+            actor_id=user_id,
+            note_id=note_id,
+        )
     return True
 
 

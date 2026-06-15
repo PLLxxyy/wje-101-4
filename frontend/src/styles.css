@@ -162,6 +162,17 @@ main {
   cursor: pointer;
 }
 
+.notification-badge {
+  display: inline-flex;
+}
+
+.notification-badge :deep(.el-badge__content) {
+  font-size: 11px;
+  padding: 0 5px;
+  height: 18px;
+  line-height: 18px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
